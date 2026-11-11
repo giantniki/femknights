@@ -178,6 +178,18 @@ export default async function RewardDetailPage({
         {/* ---------- The seven doorways (Class Room only) ---------- */}
         {d.doorways && (
           <>
+            {d.doorwaysImage && (
+              <Reveal className="article-figure">
+                <figure className="media">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={d.doorwaysImage.src}
+                    alt={d.doorwaysImage.alt}
+                    loading="lazy"
+                  />
+                </figure>
+              </Reveal>
+            )}
             <Reveal as="h2" className="article-h2">
               The seven doorways of female knighthood
             </Reveal>

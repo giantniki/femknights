@@ -7,9 +7,21 @@ import Target from "../../components/Target";
 import { CAMPAIGN, REWARDS } from "../../content";
 import { useDonate } from "../DonateContext";
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ThankYouStep() {
-  const { hydrated, tierId, amount, blankCheque, frequency, name, message, set } =
-    useDonate();
+  const {
+    hydrated,
+    tierId,
+    amount,
+    blankCheque,
+    frequency,
+    name,
+    lastName,
+    email,
+    message,
+    set,
+  } = useDonate();
   const router = useRouter();
   const reward = REWARDS.find((r) => r.id === tierId) ?? null;
 
@@ -20,7 +32,10 @@ export default function ThankYouStep() {
 
   if (!reward) return null;
 
-  const ready = name.trim().length > 1;
+  // Name and email are asked here, so Donorbox has them already and the
+  // donor can go straight through to the payment.
+  const emailOk = EMAIL.test(email.trim());
+  const ready = name.trim().length > 0 && lastName.trim().length > 0 && emailOk;
 
   const gift = blankCheque
     ? "Blank cheque"
@@ -50,7 +65,7 @@ export default function ThankYouStep() {
           <strong>{reward.name}</strong>
         </div>
         <div className="receipt-row">
-          <span>Your gift</span>
+          <span>Your donation</span>
           <strong>{gift}</strong>
         </div>
         <div className="receipt-row">
@@ -71,13 +86,39 @@ export default function ThankYouStep() {
             onChange={(e) => set({ message: e.target.value })}
           />
         </label>
+      </div>
 
+      <div className="field-grid">
         <label className="field">
-          <span>Your name</span>
+          <span>First name</span>
           <input
             value={name}
+            autoComplete="given-name"
             placeholder="The name that goes inside the work"
             onChange={(e) => set({ name: e.target.value })}
+          />
+        </label>
+
+        <label className="field">
+          <span>Last name</span>
+          <input
+            value={lastName}
+            autoComplete="family-name"
+            onChange={(e) => set({ lastName: e.target.value })}
+          />
+        </label>
+      </div>
+
+      <div className="field-grid single">
+        <label className="field">
+          <span>Email</span>
+          <input
+            type="email"
+            value={email}
+            autoComplete="email"
+            inputMode="email"
+            placeholder="For your receipt and your invitation"
+            onChange={(e) => set({ email: e.target.value })}
           />
         </label>
       </div>

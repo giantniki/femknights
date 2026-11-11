@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Target from "../../components/Target";
-import { CAMPAIGN, REWARDS } from "../../content";
+import { CAMPAIGN, REWARDS, THANK_YOU } from "../../content";
 import { useDonate } from "../DonateContext";
 
 type Snapshot = {
@@ -74,14 +74,15 @@ export default function CompleteStep() {
         />
       </div>
 
-      <p className="step-kicker">You are in the room</p>
-      <h1 className="thankyou-title">
-        {s.name ? `Thank you, ${s.name}.` : "Thank you."}
-      </h1>
-      <p className="thankyou-lead">
-        You just helped build the room. Your name now sits inside the work — not
-        beside it. This is the moment a solo knight stops being solo.
+      <p className="step-kicker">
+        {s.name ? `${s.name}, you are in the room` : "You are in the room"}
       </p>
+      <h1 className="thankyou-title">{THANK_YOU.title}</h1>
+      {THANK_YOU.paras.map((p) => (
+        <p className="thankyou-lead" key={p}>
+          {p}
+        </p>
+      ))}
 
       {s.rewardName && (
         <div className="thankyou-receipt">
@@ -98,13 +99,11 @@ export default function CompleteStep() {
         </blockquote>
       )}
 
-      <p className="thankyou-next">
-        A confirmation is on its way. If your reward includes a seat or a
-        session, you&rsquo;ll receive a short form to reserve your place. The
-        exhibition opens {CAMPAIGN.opens} at {CAMPAIGN.venue}.
+      <p className="thankyou-signature">
+        {THANK_YOU.closing}
+        <br />
+        {THANK_YOU.signature}
       </p>
-
-      <p className="thankyou-signature">🖤 Niki — the dot says it all.</p>
 
       <div className="step-actions center">
         <Link href="/" className="btn btn-dark btn-lg">

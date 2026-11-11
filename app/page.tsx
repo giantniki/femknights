@@ -53,7 +53,8 @@ export default function Home() {
             <HeroVideo
               src={VIDEO.hero.src}
               poster={VIDEO.hero.poster}
-              alt="The dressing room of a female knight"
+              alt="The dressing room of a female knight — the crowdfunding film"
+              withSound
             />
           </Reveal>
 
@@ -100,18 +101,20 @@ export default function Home() {
       <section className="section container intro-two tight-bottom">
         <Reveal className="callout">
           <h2 className="callout-title">{HOME_INTRO_2.title}</h2>
-          <div className="callout-copy">
-            {HOME_INTRO_2.paras.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          {HOME_INTRO_2.paras.length > 0 && (
+            <div className="callout-copy">
+              {HOME_INTRO_2.paras.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          )}
         </Reveal>
       </section>
 
       {/* ---------- 3 · My story ---------- */}
       <section
         id="story"
-        className="section container home-story editorial tight-top tight-bottom"
+        className="section container home-story editorial tight-top joined-bottom"
       >
         <div className="article">
           <Article blocks={HOME_STORY} bare />
@@ -121,7 +124,7 @@ export default function Home() {
       {/* ---------- 4 · The exhibition ---------- */}
       <section
         id="exhibition"
-        className="section container home-story editorial tight-top tight-bottom"
+        className="section container home-story editorial joined-top tight-bottom"
       >
         <div className="article">
           <Article blocks={HOME_EXHIBITION} bare />
@@ -261,10 +264,19 @@ export default function Home() {
       {/* ---------- 11 · KOIK Contemporary ---------- */}
       <section className="section container">
         <Reveal className="image-quote is-flipped">
-          <figure className="media">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={HOME_KOIK.src} alt={HOME_KOIK.alt} loading="lazy" />
-          </figure>
+          {HOME_KOIK.video ? (
+            <HeroVideo
+              src={HOME_KOIK.video.src}
+              poster={HOME_KOIK.video.poster}
+              alt={HOME_KOIK.alt}
+              portrait
+            />
+          ) : (
+            <figure className="media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={HOME_KOIK.src} alt={HOME_KOIK.alt} loading="lazy" />
+            </figure>
+          )}
           <div className="image-quote-text">
             <p className="image-quote-quote">{HOME_KOIK.quote}</p>
             {HOME_KOIK.body.map((p) => (

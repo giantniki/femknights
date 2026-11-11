@@ -8,16 +8,27 @@ import { CAMPAIGN, DONORBOX, REWARDS } from "../../content";
 import { useDonate } from "../DonateContext";
 
 export default function PayStep() {
-  const { hydrated, tierId, amount, blankCheque, frequency, name } =
-    useDonate();
+  const {
+    hydrated,
+    tierId,
+    amount,
+    blankCheque,
+    frequency,
+    name,
+    lastName,
+    email,
+  } = useDonate();
   const router = useRouter();
   const reward = REWARDS.find((r) => r.id === tierId) ?? null;
   const [starting, setStarting] = useState(false);
 
   // Landed here without picking a room — send them back to choose one.
+  // …or without their details: those are asked on the message step.
   useEffect(() => {
-    if (hydrated && !tierId) router.replace("/donate");
-  }, [hydrated, tierId, router]);
+    if (!hydrated) return;
+    if (!tierId) router.replace("/donate");
+    else if (!email.trim() || !lastName.trim()) router.replace("/donate/thank-you");
+  }, [hydrated, tierId, email, lastName, router]);
 
   // Donorbox's form with the gift already filled in. Built once from the
   // choice made on the previous steps, so the iframe never reloads mid-payment.
@@ -26,9 +37,10 @@ export default function PayStep() {
     const params = new URLSearchParams();
     if (!blankCheque && amount) params.set("amount", String(amount));
     if (frequency === "monthly") params.set("default_interval", "m");
-    const [first, ...rest] = name.trim().split(/\s+/);
-    if (first) params.set("first_name", first);
-    if (rest.length) params.set("last_name", rest.join(" "));
+    // Details are filled in so Donorbox's information step is already done.
+    if (name.trim()) params.set("first_name", name.trim());
+    if (lastName.trim()) params.set("last_name", lastName.trim());
+    if (email.trim()) params.set("email", email.trim());
     if (DONORBOX.language) params.set("language", DONORBOX.language);
     // "€0 raised" is no invitation; keep the goal meter off the form.
     params.set("hide_donation_meter", "true");
@@ -53,8 +65,8 @@ export default function PayStep() {
       <p className="step-kicker">Payment</p>
       <h1 className="step-title">Seal it.</h1>
       <p className="step-lead">
-        The payment runs through Donorbox, right here on the page. Your gift is
-        already filled in.
+        Your donation and your details are already filled in. All that is left
+        is the payment.
       </p>
 
       <div className="receipt">
@@ -63,7 +75,7 @@ export default function PayStep() {
           <strong>{reward.name}</strong>
         </div>
         <div className="receipt-row">
-          <span>Your gift</span>
+          <span>Your donation</span>
           <strong>{gift}</strong>
         </div>
       </div>

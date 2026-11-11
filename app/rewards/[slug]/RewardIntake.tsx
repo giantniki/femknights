@@ -55,7 +55,7 @@ export default function RewardIntake({
       <div className="intake-row">
         <div className="intake-amount">
           <span className="intake-label" id={`amount-${reward.id}`}>
-            Your gift
+            Your donation
           </span>
           <div className="amount-presets">
             {presets.map((p) => (

@@ -14,11 +14,13 @@ export default function RewardsPage() {
       <Reveal as="h1" className="article-title">
         {REWARDS_INTRO.title}
       </Reveal>
-      <Reveal as="p" className="article-lead">
-        {REWARDS_INTRO.lead}
-      </Reveal>
-      <Reveal as="p" className="article-p">
-        {REWARDS_INTRO.body}
+      {REWARDS_INTRO.paras.map((p, i) => (
+        <Reveal as="p" className={i === 0 ? "article-lead" : "article-p"} key={p}>
+          {p}
+        </Reveal>
+      ))}
+      <Reveal as="p" className="article-signature">
+        {REWARDS_INTRO.signature}
       </Reveal>
 
       <div className="rewards-grid">

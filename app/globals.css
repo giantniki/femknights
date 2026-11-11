@@ -2899,3 +2899,114 @@ textarea:focus-visible,
   color: var(--fg);
   font-weight: 600;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Niki's DETAILS round (November 2026)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* My story → The exhibition: 35% less space between them than the
+   tight gaps elsewhere (0.7 + 0.7 → 0.91 in total). */
+.section.joined-bottom {
+  padding-bottom: calc(var(--sec) * 0.455);
+}
+.section.joined-top {
+  padding-top: calc(var(--sec) * 0.455);
+}
+
+/* "Go to my story →" is a button now. */
+.home-more .btn {
+  margin-top: 8px;
+}
+
+/* The hero film is 16:9, on black. */
+.cover-video .video-frame {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+/* Sound on / off over the hero film. */
+.video-sound {
+  position: absolute;
+  right: clamp(12px, 2vw, 22px);
+  bottom: clamp(12px, 2vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #000;
+  font: 700 16px/1 var(--font);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+}
+.video-sound:hover {
+  transform: translateY(-2px);
+}
+.video-sound[aria-pressed="true"] {
+  background: #000;
+  color: #fff;
+}
+.video-sound-icon {
+  display: inline-flex;
+}
+
+/* Footer contact lines. */
+.footer-contact {
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(28px, 5vw, 64px);
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+.footer-contact li {
+  display: grid;
+  gap: 4px;
+}
+.footer-contact span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(242, 233, 215, 0.6);
+}
+.footer-contact a {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(242, 233, 215, 0.3);
+}
+.footer-contact a:hover {
+  border-color: var(--bg);
+}
+
+.step-signature {
+  font-size: 20px;
+  font-weight: 700;
+  margin: -8px 0 32px;
+}
+
+/* The payment, from the amount on a room's page to the thank-you, is black
+   and white. Niki: "I hate the orange." */
+.donate,
+.intake {
+  --accent: #000;
+  --accent-dark: #000;
+  --accent-ink: #fff;
+}
+
+/* Stacked field rows on the message step. */
+.step .field-grid + .field-grid {
+  margin-top: 16px;
+}
+
+/* Portrait loops come in different shapes (2:3, 3:4, 4:5); let each keep
+   its own instead of sitting in a letterbox. */
+.video-frame.is-portrait {
+  aspect-ratio: auto;
+}
+.video-frame.is-portrait video {
+  height: auto;
+}

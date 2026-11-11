@@ -16,7 +16,9 @@ export type DonateState = {
   amount: number | null;
   blankCheque: boolean;
   frequency: Frequency;
+  /** First name. */
   name: string;
+  lastName: string;
   email: string;
   /** The dedication the donor writes before starting the payment. */
   message: string;
@@ -35,6 +37,7 @@ const DEFAULT: DonateState = {
   blankCheque: false,
   frequency: "once",
   name: "",
+  lastName: "",
   email: "",
   message: "",
 };

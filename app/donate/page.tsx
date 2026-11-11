@@ -1,17 +1,20 @@
 import Link from "next/link";
 import Target from "../components/Target";
-import { REWARDS, REWARDS_INTRO } from "../content";
+import { DONATE_INTRO, REWARDS } from "../content";
 
 export const metadata = { title: "Donate — The Female Knight" };
 
 export default function DonatePage() {
   return (
     <section className="step">
-      <p className="step-kicker">Donate</p>
-      <h1 className="step-title">{REWARDS_INTRO.title}</h1>
-      <p className="step-lead">
-        {REWARDS_INTRO.body} You set the amount on the room&rsquo;s own page.
-      </p>
+      <p className="step-kicker">{DONATE_INTRO.kicker}</p>
+      <h1 className="step-title">{DONATE_INTRO.title}</h1>
+      {DONATE_INTRO.paras.map((p) => (
+        <p className="step-lead" key={p}>
+          {p}
+        </p>
+      ))}
+      <p className="step-signature">{DONATE_INTRO.signature}</p>
 
       <div className="donate-tiers">
         {REWARDS.map((r) => (

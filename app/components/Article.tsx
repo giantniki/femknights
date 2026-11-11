@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "./Reveal";
 import Target from "./Target";
 import Expandable from "./Expandable";
+import HeroVideo from "./HeroVideo";
 import type { Block } from "../content";
 
 function renderBlock(b: Block, key: string | number) {
@@ -102,6 +103,17 @@ function renderBlock(b: Block, key: string | number) {
           </figure>
         </Reveal>
       );
+    case "loop":
+      return (
+        <Reveal className="article-figure" key={key}>
+          <HeroVideo
+            src={b.src}
+            poster={b.poster}
+            alt={b.alt}
+            portrait={b.portrait}
+          />
+        </Reveal>
+      );
     case "imageQuote":
       return (
         <Reveal
@@ -138,7 +150,7 @@ function renderBlock(b: Block, key: string | number) {
     case "more":
       return (
         <Reveal className="home-more" key={key}>
-          <Link href={b.href} className="tier-link">
+          <Link href={b.href} className="btn btn-dark">
             {b.label} →
           </Link>
         </Reveal>

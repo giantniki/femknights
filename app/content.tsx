@@ -87,6 +87,8 @@ export type RewardDetail = {
   image: string;
   /** Some rooms open on motion rather than a still. */
   video?: { src: string; poster: string; portrait?: boolean };
+  /** A picture that sits above the seven doorways (Class Room). */
+  doorwaysImage?: { src: string; alt: string };
   statement: string;
   lead: string;
   /** Paragraphs that follow the lead, before the picture. */
@@ -162,13 +164,37 @@ export const IMG = {
   classroom: img("knight-goodall"),
   mirror: img("knight-bella"),
   portrait: img("knight-brienne"),
+
+  // Niki's November selection ("IMAGE SELECTION WEBSITE")
+  nikiArmour: img("niki-armour"),
+  nikiSword: img("niki-sword"),
+  nikiCentaur: img("niki-centaur"),
+  nikiCrouch: img("niki-crouch"),
+  armourGown: img("armour-gown"),
+  doorwaysMap: img("doorways-map"),
 };
 
 export const VIDEO = {
-  hero: { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg" },
+  /** The crowdfunding film: plays muted, with a button to turn the sound on. */
+  hero: { src: "/video/crowdfunding.mp4", poster: "/video/crowdfunding-poster.jpg" },
   dressingRoom: {
     src: "/video/dressing-room.mp4",
     poster: "/video/dressing-room-poster.jpg",
+    portrait: true,
+  },
+  roundTable: {
+    src: "/video/round-table.mp4",
+    poster: "/video/round-table-poster.jpg",
+  },
+  classroom: {
+    src: "/video/classroom.mp4",
+    poster: "/video/classroom-poster.jpg",
+    portrait: true,
+  },
+  horseshoe: { src: "/video/horseshoe.mp4", poster: "/video/horseshoe-poster.jpg" },
+  horseHair: {
+    src: "/video/horse-hair.mp4",
+    poster: "/video/horse-hair-poster.jpg",
     portrait: true,
   },
 };
@@ -197,6 +223,8 @@ export const KNIGHTS = [
   { name: "Brienne of Tarth", src: img("knight-brienne") },
   { name: "Lady Gaga", src: img("knight-gaga") },
   { name: "Jennifer Coolidge", src: img("knight-coolidge") },
+  { name: "Pippi Longstocking", src: img("knight-pippi") },
+  { name: "Cleopatra", src: img("knight-cleopatra") },
 ];
 
 /** Shared "what's included" groups, so a change lands on every tier at once. */
@@ -281,6 +309,11 @@ export const REWARDS: Reward[] = [
       thanks:
         "As a BIG thank you for your generosity, I’m opening the doors to my most profound teachings on knighthood. Consider this your invitation to gather, to learn, to question, to declare what you believe in and to witness what becomes possible when we dare to take one another seriously.",
       image: IMG.classroom,
+      video: VIDEO.classroom,
+      doorwaysImage: {
+        src: IMG.doorwaysMap,
+        alt: "From the dressing room to the battlefield: the calling, devotion, the vow, conviction, persistence, banners, horse, armour and sword",
+      },
       statement: "Some of us were never made for a small life.",
       lead: "A classroom in female knighthood. A place to study courage, devotion, conviction and the particular kind of power.",
       intro: [
@@ -459,7 +492,7 @@ export const REWARDS: Reward[] = [
     name: "The Round Table",
     price: "€750,- or more",
     min: 750,
-    tagline: "You no longer have to be a solo knight.",
+    tagline: "A table set for giants.",
     body: "A seat at the round table. Two Knight Nights, two countries, two kinds of power — where the most powerful truths of female knighthood get shared out loud.",
     perks: [
       "Everything in the lower rooms",
@@ -473,6 +506,7 @@ export const REWARDS: Reward[] = [
       thanks:
         "As a thank you for your generosity, I reserve a seat for you at the Round Table, where we gather to share our boldest ambitions, witness one another’s becoming and pass on the art of knighthood out loud.\nYour seat is waiting.",
       image: IMG.table,
+      video: VIDEO.roundTable,
       statement: "Once a season, we gather.",
       lead: "Once a season, a table is set for giants.",
       intro: [
@@ -601,7 +635,7 @@ export const REWARDS: Reward[] = [
     detail: {
       thanks:
         "I dare you to trust me. Write the cheque — or leave it empty and let it stand as the blank cheque. Either way, I get in touch and we shape what comes back together.",
-      image: IMG.field,
+      image: IMG.nikiSword,
       statement: "I dare you to trust me.",
       lead: "No number required. Just the confidence to hand me one, and see what I hand back.",
       reframe: {
@@ -693,6 +727,8 @@ export type Block =
   | { type: "image"; src: string; alt: string }
   | { type: "images"; items: { src: string; alt: string }[] }
   | { type: "video"; src: string; poster: string; alt: string; caption?: string }
+  /** A short silent loop that plays by itself, like the hero. */
+  | { type: "loop"; src: string; poster: string; alt: string; portrait?: boolean }
   | { type: "expandable"; label: string; blocks: Block[] }
   | {
       type: "imageQuote";
@@ -748,13 +784,10 @@ export const HOME_ACTIONS = {
 /** The line that sits above the funding bar. */
 export const HOME_SCALE_LINE = "The armour, piece by piece.";
 
-/** Intro text 2 — centred, bold. */
-export const HOME_INTRO_2 = {
+/** Intro text 2 — centred, bold. Niki removed the two paragraphs under it. */
+export const HOME_INTRO_2: { title: string; paras: string[] } = {
   title: "This is for your boldest calling.",
-  paras: [
-    "For anyone who has known something before they could prove it. The calling you can’t fully explain. The one that won’t leave, however many times you reason it back into silence.",
-    "You don’t need a sword. Or a title. Or permission. If something in you recognises itself here, you’re already in the room.",
-  ],
+  paras: [],
 };
 
 /** Home → My story: the teaser, then the rest behind a disclosure. */
@@ -765,9 +798,9 @@ export const HOME_STORY: Block[] = [
     node: (
       <>
         2025 was the hardest year of my life. My body collapsed. My spirit
-        followed. I let go of Toffey, the studio I built from scratch. Of Human
-        Rights Tattoo, a decade of my life. Of my income, my identity, and the
-        person I thought I was supposed to be.
+        followed. I had let go of Toffey, the company I built from scratch. Of
+        Human Rights Tattoo, a decade of my life. Of my income, my identity, and
+        the person I thought I was supposed to be. Everything asked me to stop.
       </>
     ),
   },
@@ -775,8 +808,9 @@ export const HOME_STORY: Block[] = [
     type: "p",
     node: (
       <>
-        Then I found Jeanne d&rsquo;Arc. Seventeen. No title. No army. She
-        believed herself before anyone else did.
+        So I stopped. And in the dark, I went looking for a new source of power.
+        I found it in a seventeen-year-old girl who walked into a royal court
+        and told a king what she had come to do.
       </>
     ),
   },
@@ -786,15 +820,45 @@ export const HOME_STORY: Block[] = [
     blocks: [
       {
         type: "p",
+        node: <>Jeanne d&rsquo;Arc. No title. No education. No army of her own.</>,
+      },
+      {
+        type: "p",
         node: (
           <>
-            For fifteen years, I lent my voice to other people&rsquo;s missions.
-            Behind a client&rsquo;s name, I was safe. Behind my own name,
-            I&rsquo;m not.
+            What moved me wasn&rsquo;t the hero story. It was her radical inner
+            conviction. She believed herself before anyone else did.
           </>
         ),
       },
-      { type: "statement", text: "This is the moment I stop hiding." },
+      {
+        type: "p",
+        node: (
+          <>
+            That was exactly what I had been avoiding. For fifteen years, I lent
+            my voice to other people&rsquo;s missions. Behind a client&rsquo;s
+            name, I was safe. Behind my own, I&rsquo;m not.
+          </>
+        ),
+      },
+      {
+        type: "p",
+        node: (
+          <>
+            So I&rsquo;m stepping out from behind it. In my own name. As an
+            artist. As a knight. This is the moment I stop hiding.
+          </>
+        ),
+      },
+      {
+        type: "p",
+        node: (
+          <>
+            The whole story goes deeper: the kitchen, the dark, the epic women,
+            and the room I couldn&rsquo;t stop imagining.
+          </>
+        ),
+      },
       { type: "more", label: "Go to my story", href: "/story" },
     ],
   },
@@ -802,16 +866,24 @@ export const HOME_STORY: Block[] = [
 
 export const HOME_EXHIBITION: Block[] = [
   { type: "kicker", text: "The exhibition" },
-  { type: "lead", node: <>Not the battlefield. The room before it.</> },
+  {
+    type: "lead",
+    node: (
+      <>
+        On <strong>6 March 2027</strong>,{" "}
+        <em>The Dressing Room of a Female Knight</em> opens at KOIK
+        Contemporary, Mexico City. A room you walk into. Eight new works, each
+        made in collaboration with incredible artists. Armour, garments,
+        photography, video, advertisement, banners, words, sound and ritual.
+      </>
+    ),
+  },
   {
     type: "p",
     node: (
       <>
-        <em>The Dressing Room of a Female Knight</em> is a room you walk into.
-        Armour, garments, photography, video, projection, banners, words, sound
-        and ritual. Eight works, each made with a different maker. A place to
-        meet the woman you might become if you took your own imagination
-        seriously.
+        Not the battlefield. The room before it. A place to meet the woman you
+        might become if you took your own imagination seriously.
       </>
     ),
   },
@@ -823,9 +895,29 @@ export const HOME_EXHIBITION: Block[] = [
         type: "p",
         node: (
           <>
-            Opening <strong>6 March 2027</strong> at KOIK Contemporary, Mexico
-            City. Five billboards across the city carry the banner into the
-            streets. Then the room travels to the Netherlands.
+            A dressing room is a strange and wonderful place. A place for wigs,
+            weapons, nerves, lipstick and prayer. Sacred. Kitsch. Vulnerable and
+            intimidating. Where you take everything off before deciding what to
+            put on.
+          </>
+        ),
+      },
+      {
+        type: "p",
+        node: (
+          <>
+            Four women knights, stepping out of the tarot. A banner that leaves
+            the gallery and rises on five billboards across Mexico City. A bath,
+            an accolade, a sword laid on the shoulder.
+          </>
+        ),
+      },
+      {
+        type: "p",
+        node: (
+          <>
+            One room, asking one question: what would you become if you gave
+            yourself permission to go all the way?
           </>
         ),
       },
@@ -843,8 +935,8 @@ export const HOME_TRUST = {
     "I know how to find an idea’s hidden wiring, gather the right makers and build something people walk into and feel.",
     "A solo exhibition doesn’t mean a solitary act. I set the vision. Eight makers bring their own language. Together, we build the room.",
   ],
-  src: IMG.portrait,
-  alt: "Niki in the studio",
+  src: IMG.nikiArmour,
+  alt: "Niki in armour",
 };
 
 /** Donation title — same centred, bold design as intro text 2. */
@@ -879,14 +971,13 @@ export const HOME_SEAT = {
     },
   ],
   close: "You fund an exhibition. You inherit a quest.",
-  // Placeholder until Niki's new photos arrive.
-  src: IMG.armourOrnate,
-  alt: "The armour",
+  src: IMG.nikiSword,
+  alt: "Niki with a sword",
 };
 
 /** Wide picture between the donation part and the questions.
- *  Empty until Niki delivers a landscape photo — the slot hides itself. */
-export const HOME_LANDSCAPE = { src: "", alt: "" };
+ *  Leave src empty and the slot hides itself. */
+export const HOME_LANDSCAPE = { src: IMG.nikiCentaur, alt: "Niki as a centaur" };
 
 export const HOME_OBJECTIONS_TITLE = "You might be wondering";
 
@@ -925,7 +1016,9 @@ export const HOME_KOIK = {
     "Someone saw the knight before I did. Now it’s my turn.",
   ],
   src: IMG.mexico,
-  alt: "KOIK Contemporary, Mexico City",
+  alt: "The Dressing Room of a Female Knight",
+  /** Plays in place of the picture when set. */
+  video: VIDEO.horseshoe,
 };
 
 export const HOME_CLOSE = {
@@ -1130,6 +1223,7 @@ export const EXHIBITION: Block[] = [
   { type: "kicker", text: "The exhibition" },
   { type: "title", text: "Eight new works. One room." },
   { type: "lead", node: <>Not a costume. A world on its own.</> },
+  { type: "loop", ...VIDEO.horseHair, alt: "The Dressing Room of a Female Knight, written in a horse's mane" },
   {
     type: "p",
     node: (
@@ -1214,7 +1308,7 @@ export const EXHIBITION: Block[] = [
       </>
     ),
   },
-  { type: "image", src: IMG.room, alt: "The dressing room installation" },
+  { type: "image", src: IMG.nikiCrouch, alt: "Niki in armour and boots" },
   { type: "h2", text: "The eight works" },
   {
     type: "p",
@@ -1350,7 +1444,7 @@ export const EXHIBITION: Block[] = [
     type: "images",
     items: [
       { src: IMG.jeanneBanner, alt: "Jeanne d'Arc and her banner" },
-      { src: IMG.mexico, alt: "The crowd the work is made for" },
+      { src: IMG.armourGown, alt: "A gown made of armour" },
     ],
   },
   { type: "h2", text: "Why €25.000?" },
@@ -1566,9 +1660,44 @@ export const ACADEMY_KNIGHTS = {
 /* ───────────────────────── REWARDS INDEX ───────────────────────── */
 export const REWARDS_INTRO = {
   kicker: "Rewards",
-  title: "You donate. You will be rewarded big times.",
-  lead: "Your donation means the world and I would love to reward generously.",
-  body: "The rewards are linked to a price range. Every gift builds the armour — the size doesn't change what it means. Pick your tier, then step into the room.",
+  title: "Donate boldly. Be rewarded accordingly.",
+  paras: [
+    "Your generosity deserves a grand entrance. Every gift helps bring this world into being. And I don’t want to thank you with a polite little bow. I want to reward you properly.",
+    "Each reward is an opportunity to step further inside the picture. Choose your level of involvement. Bring your appetite for the unexpected. Help me make something impossible to ignore.",
+    "Your support means the world to me.",
+  ],
+  signature: "🖤 Niki.",
+};
+
+/* ───────────────────────── DONATE ───────────────────────── */
+export const DONATE_INTRO = {
+  kicker: "Donate",
+  title: "You give. I give you a whole world in return.",
+  paras: [
+    "Every gift helps me build the armour, bring the exhibition to life and open the doors to the Knight Academy. Bigger contributions open different doors, but no contribution is too small to matter.",
+    "Choose your tier. Find your room. Discover what awaits you inside.",
+    "I’m building this world, and I want you in it. Thank you. Thank you. Thank you.",
+  ],
+  signature: "🖤 Niki.",
+};
+
+/* ───────────────────────── THANK YOU (after payment) ───────────────────────── */
+export const THANK_YOU = {
+  title: "Thank you, from the bottom of my heart. 🖤",
+  paras: [
+    "Your support means the world to me. I’m so happy we’re doing this together. Knowing that you are stepping into this world with me makes it all the more special.",
+    "Your payment is being processed. As soon as it has cleared, you’ll receive your receipt.",
+    "Thank you for believing in this and helping me bring it to life.",
+  ],
+  closing: "With love,",
+  signature: "🖤 Niki.",
+};
+
+/** Footer contact lines. */
+export const CONTACT = {
+  email: "hello@nikidot.studio",
+  phone: "+31 645211126",
+  instagram: "nikivanrooij",
 };
 
 /* ───────────────────────── WHERE THE MONEY GOES ───────────────────────── */

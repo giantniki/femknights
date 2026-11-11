@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CAMPAIGN, NAV_LINKS } from "../content";
+import { CAMPAIGN, CONTACT, NAV_LINKS } from "../content";
 
 export default function SiteFooter() {
   const pathname = usePathname();
@@ -22,6 +22,27 @@ export default function SiteFooter() {
             ↗
           </span>
         </Link>
+
+        <ul className="footer-contact">
+          <li>
+            <span>Email</span>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </li>
+          <li>
+            <span>Tel</span>
+            <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
+          </li>
+          <li>
+            <span>Insta</span>
+            <a
+              href={`https://www.instagram.com/${CONTACT.instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @{CONTACT.instagram}
+            </a>
+          </li>
+        </ul>
 
         <div className="footer-bottom">
           <span>
