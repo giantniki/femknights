@@ -201,7 +201,7 @@ export const VIDEO = {
   },
 };
 
-export const LOGO = "/img/studio-niki.png";
+export const LOGO: string = "/img/studio-niki.png";
 
 /**
  * The knight catalogue — "Every teaching, you choose your knight.
@@ -748,10 +748,10 @@ export type Block =
 /* Texts: Niki's final input "HOME" (October 2026). */
 
 /** Replaces "Studio Niki" in letters above the big title. */
-export const HOME_TOPLINE =
+export const HOME_TOPLINE: string =
   "My first solo exhibition · Opening 6 March 2027 · Mexico City";
 
-export const HOME_SHOUT = "BIG NEWS. THE ARMOUR IS BEING FORGED.";
+export const HOME_SHOUT: string = "BIG NEWS. THE ARMOUR IS BEING FORGED.";
 
 export const HOME_INTRO_1: ReactNode[] = [
   <>
@@ -783,7 +783,7 @@ export const HOME_ACTIONS = {
 };
 
 /** The line that sits above the funding bar. */
-export const HOME_SCALE_LINE = "The armour, piece by piece.";
+export const HOME_SCALE_LINE: string = "The armour, piece by piece.";
 
 /** Intro text 2 — centred, bold. Niki removed the two paragraphs under it. */
 export const HOME_INTRO_2: { title: string; paras: string[] } = {
@@ -980,7 +980,7 @@ export const HOME_SEAT = {
  *  Leave src empty and the slot hides itself. */
 export const HOME_LANDSCAPE = { src: IMG.nikiCentaur, alt: "Niki as a centaur" };
 
-export const HOME_OBJECTIONS_TITLE = "You might be wondering";
+export const HOME_OBJECTIONS_TITLE: string = "You might be wondering";
 
 export const HOME_OBJECTIONS: { q: string; a: ReactNode }[] = [
   {

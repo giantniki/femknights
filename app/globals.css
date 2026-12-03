@@ -466,7 +466,8 @@ a {
 
 .footer-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap; /* on a phone the links would push the page wider */
+  gap: 12px 24px;
 }
 
 .footer-links a:hover {
