@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import Target from "../../components/Target";
-import { CAMPAIGN, REWARDS, THANK_YOU } from "../../content";
+import Link from "@/app/components/LangLink";
+import Target from "@/app/components/Target";
+import { useCopy, useLang } from "@/app/components/LangContext";
 import { useDonate } from "../DonateContext";
 
 type Snapshot = {
@@ -19,6 +19,8 @@ type Snapshot = {
 
 export default function CompleteStep() {
   const donate = useDonate();
+  const lang = useLang();
+  const { CAMPAIGN, REWARDS, THANK_YOU, UI } = useCopy();
   const [snap, setSnap] = useState<Snapshot | null>(null);
 
   useEffect(() => {
@@ -32,8 +34,17 @@ export default function CompleteStep() {
   // Once the choice is read back from sessionStorage, snapshot the details,
   // then clear state so a refresh/back is clean. Donorbox's redirect may also
   // pass first_name / amount, used when the session is gone.
+  // Donorbox always lands on the English page; a Dutch donor moves on to
+  // the Dutch one before anything is read or cleared.
+  const toDutch = donate.hydrated && donate.lang === "nl" && lang === "en";
   useEffect(() => {
-    if (!donate.hydrated || snap) return;
+    if (toDutch && window.top === window.self) {
+      window.location.replace(`/nl/donate/complete${window.location.search}`);
+    }
+  }, [toDutch]);
+
+  useEffect(() => {
+    if (!donate.hydrated || snap || toDutch) return;
     const q = new URLSearchParams(window.location.search);
     const reward = REWARDS.find((r) => r.id === donate.tierId) ?? null;
     const qAmount = Number(q.get("amount"));
@@ -47,7 +58,7 @@ export default function CompleteStep() {
       rings: reward?.rings ?? 3,
       filled: reward?.filledCenter ?? true,
     });
-  }, [donate, snap]);
+  }, [donate, snap, toDutch]);
 
   const { reset } = donate;
   useEffect(() => {
@@ -60,8 +71,8 @@ export default function CompleteStep() {
   const s = snap;
 
   const gift = s.blankCheque
-    ? "Blank cheque"
-    : `€${s.amount}${s.frequency === "monthly" ? ` / month · ${CAMPAIGN.monthlyMonths} months` : ""}`;
+    ? UI.donate.blank
+    : `€${s.amount}${s.frequency === "monthly" ? UI.donate.perMonth(CAMPAIGN.monthlyMonths) : ""}`;
 
   return (
     <section className="thankyou">
@@ -75,7 +86,7 @@ export default function CompleteStep() {
       </div>
 
       <p className="step-kicker">
-        {s.name ? `${s.name}, you are in the room` : "You are in the room"}
+        {UI.complete.inRoom(s.name)}
       </p>
       <h1 className="thankyou-title">{THANK_YOU.title}</h1>
       {THANK_YOU.paras.map((p) => (
@@ -107,10 +118,10 @@ export default function CompleteStep() {
 
       <div className="step-actions center">
         <Link href="/" className="btn btn-dark btn-lg">
-          Back to the campaign
+          {UI.complete.home}
         </Link>
         <Link href="/academy" className="btn btn-ghost btn-lg">
-          Enter the Knight Academy
+          {UI.complete.academy}
         </Link>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useCopy } from "./LangContext";
 
 /**
  * A video that plays itself, silently.
@@ -23,6 +24,7 @@ export default function HeroVideo({
 }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [still, setStill] = useState(false);
+  const { UI } = useCopy();
   const [muted, setMuted] = useState(true);
   const [heard, setHeard] = useState(false);
 
@@ -97,7 +99,7 @@ export default function HeroVideo({
               </svg>
             )}
           </span>
-          {muted ? "Sound on" : "Sound off"}
+          {muted ? UI.video.soundOn : UI.video.soundOff}
         </button>
       )}
     </figure>

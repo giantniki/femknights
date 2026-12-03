@@ -1,22 +1,20 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useCopy, usePagePath } from "@/app/components/LangContext";
 
-const STEPS = [
-  { href: "/donate", label: "Choose your room" },
-  { href: "/donate/thank-you", label: "Your message" },
-  { href: "/donate/pay", label: "Payment" },
-];
+const HREFS = ["/donate", "/donate/thank-you", "/donate/pay"];
 
 export default function StepBar() {
-  const pathname = usePathname();
+  const { UI } = useCopy();
+  const STEPS = HREFS.map((href, i) => ({ href, label: UI.donate.steps[i] }));
+  const pathname = usePagePath();
   const found = STEPS.findIndex((s) => s.href === pathname);
   // The thank-you page after payment shows every step as done.
   const current =
     pathname === "/donate/complete" ? STEPS.length : found < 0 ? 0 : found;
 
   return (
-    <ol className="stepbar container" aria-label="Donation progress">
+    <ol className="stepbar container" aria-label={UI.donate.progress}>
       {STEPS.map((s, i) => (
         <li
           key={s.href}

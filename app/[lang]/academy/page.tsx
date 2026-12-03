@@ -1,19 +1,19 @@
-import Link from "next/link";
-import Reveal from "../components/Reveal";
-import Target from "../components/Target";
-import Article from "../components/Article";
-import KnightCatalogue from "../components/KnightCatalogue";
-import {
-  ACADEMY_INTRO,
-  ACADEMY_DOORWAYS,
-  ACADEMY_KNIGHTS,
-  REWARDS,
-  SEVEN_DOORWAYS,
-} from "../content";
+import Link from "@/app/components/LangLink";
+import Reveal from "@/app/components/Reveal";
+import Target from "@/app/components/Target";
+import Article from "@/app/components/Article";
+import KnightCatalogue from "@/app/components/KnightCatalogue";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
-export const metadata = { title: "Knight Academy" };
+type Props = { params: Promise<{ lang: string }> };
 
-export default function AcademyPage() {
+export async function generateMetadata({ params }: Props) {
+  return pageMeta(params, "/academy", (c) => c.UI.meta.academy);
+}
+
+export default async function AcademyPage({ params }: Props) {
+  const { c } = await pageCopy(params);
+  const { ACADEMY_INTRO, ACADEMY_DOORWAYS, ACADEMY_KNIGHTS, REWARDS, SEVEN_DOORWAYS, UI } = c;
   return (
     <main>
       <Article blocks={ACADEMY_INTRO} editorial />
@@ -34,7 +34,7 @@ export default function AcademyPage() {
               <span className="tier-price">{r.price}</span>
               <h2>{r.name}</h2>
               <p>{r.tagline}</p>
-              <span className="tier-link">Enter this room →</span>
+              <span className="tier-link">{UI.academy.enterRoom}</span>
             </Link>
           </Reveal>
         ))}

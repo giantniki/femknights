@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { CAMPAIGN, rewardBySlug } from "../../content";
+import { useCopy, useLang, useLangRouter } from "@/app/components/LangContext";
 import { useDonate } from "../../donate/DonateContext";
 
 /**
@@ -16,9 +15,11 @@ export default function RewardIntake({
   slug: string;
   cta: string;
 }) {
+  const { CAMPAIGN, UI, rewardBySlug } = useCopy();
+  const lang = useLang();
   const reward = rewardBySlug(slug);
   const { frequency, set } = useDonate();
-  const router = useRouter();
+  const router = useLangRouter();
   const [value, setValue] = useState("");
   const [touched, setTouched] = useState(false);
 
@@ -46,6 +47,7 @@ export default function RewardIntake({
       tierId: reward.id,
       amount: blank ? null : num,
       blankCheque: reward.allowBlank && blank,
+      lang,
     });
     router.push("/donate/thank-you");
   };
@@ -55,7 +57,7 @@ export default function RewardIntake({
       <div className="intake-row">
         <div className="intake-amount">
           <span className="intake-label" id={`amount-${reward.id}`}>
-            Your donation
+            {UI.intake.donation}
           </span>
           <div className="amount-presets">
             {presets.map((p) => (
@@ -74,7 +76,7 @@ export default function RewardIntake({
                 className={"amount-chip" + (blank ? " is-active" : "")}
                 onClick={() => setValue("")}
               >
-                Blank cheque
+                {UI.intake.blank}
               </button>
             )}
           </div>
@@ -88,25 +90,22 @@ export default function RewardIntake({
               value={value}
               aria-labelledby={`amount-${reward.id}`}
               placeholder={
-                reward.allowBlank ? "leave empty to dare me" : String(reward.min)
+                reward.allowBlank ? UI.intake.blankPlaceholder : String(reward.min)
               }
               onChange={(e) => setValue(e.target.value)}
             />
           </label>
 
           {touched && !valid && (
-            <p className="amount-hint">This reward starts at €{reward.min}.</p>
+            <p className="amount-hint">{UI.intake.min(reward.min)}</p>
           )}
           {reward.allowBlank && blank && (
-            <p className="amount-hint is-quiet">
-              Empty it is. I&rsquo;ll treat this as the blank cheque and get in
-              touch to shape what comes back.
-            </p>
+            <p className="amount-hint is-quiet">{UI.intake.blankHint}</p>
           )}
         </div>
 
         <div className="intake-freq">
-          <span className="intake-label">How often</span>
+          <span className="intake-label">{UI.intake.howOften}</span>
           <div className="freq-toggle">
             <button
               type="button"
@@ -115,8 +114,8 @@ export default function RewardIntake({
               }
               onClick={() => set({ frequency: "once" })}
             >
-              <span className="freq-big">One time</span>
-              <span className="freq-sub">A single gift</span>
+              <span className="freq-big">{UI.intake.once}</span>
+              <span className="freq-sub">{UI.intake.onceSub}</span>
             </button>
             <button
               type="button"
@@ -125,9 +124,9 @@ export default function RewardIntake({
               }
               onClick={() => set({ frequency: "monthly" })}
             >
-              <span className="freq-big">Monthly</span>
+              <span className="freq-big">{UI.intake.monthly}</span>
               <span className="freq-sub">
-                For {CAMPAIGN.monthlyMonths} months
+                {UI.intake.monthlySub(CAMPAIGN.monthlyMonths)}
               </span>
             </button>
           </div>

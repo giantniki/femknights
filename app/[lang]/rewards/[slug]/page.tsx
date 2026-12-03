@@ -1,12 +1,13 @@
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import Reveal from "../../components/Reveal";
-import Target from "../../components/Target";
+import Link from "@/app/components/LangLink";
+import Reveal from "@/app/components/Reveal";
+import Target from "@/app/components/Target";
 import RewardIntake from "./RewardIntake";
-import HeroVideo from "../../components/HeroVideo";
-import KnightCatalogue from "../../components/KnightCatalogue";
-import { REWARDS, rewardBySlug } from "../../content";
+import HeroVideo from "@/app/components/HeroVideo";
+import KnightCatalogue from "@/app/components/KnightCatalogue";
+import { REWARDS as SLUGS } from "@/app/content";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
 /** Copy uses "\n" for a line break inside a paragraph. */
 function Lines({ text }: { text: string }) {
@@ -23,28 +24,26 @@ function Lines({ text }: { text: string }) {
   );
 }
 
+type Props = { params: Promise<{ lang: string; slug: string }> };
+
 export function generateStaticParams() {
-  return REWARDS.map((r) => ({ slug: r.slug }));
+  return SLUGS.map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const reward = rewardBySlug(slug);
-  if (!reward) return { title: "Reward" };
-  return { title: `${reward.name} — ${reward.price}` };
+  const { c } = await pageCopy(params);
+  const reward = c.rewardBySlug(slug);
+  return pageMeta(params, `/rewards/${slug}`, () =>
+    reward ? `${reward.name} — ${reward.price}` : c.UI.meta.reward
+  );
 }
 
-export default async function RewardDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function RewardDetailPage({ params }: Props) {
   const { slug } = await params;
-  const reward = rewardBySlug(slug);
+  const { c } = await pageCopy(params);
+  const { REWARDS, UI } = c;
+  const reward = c.rewardBySlug(slug);
   if (!reward) notFound();
 
   const d = reward.detail;
@@ -55,7 +54,7 @@ export default async function RewardDetailPage({
       {/* ---------- Hero: your selected reward + intake ---------- */}
       <section className="container reward-hero">
         <Reveal as="p" className="article-kicker">
-          Your selected reward
+          {UI.reward.selected}
         </Reveal>
 
         <div className="reward-hero-head">
@@ -105,14 +104,14 @@ export default async function RewardDetailPage({
               src={d.video.src}
               poster={d.video.poster}
               portrait={d.video.portrait}
-              alt={`${reward.name} — the room`}
+              alt={`${reward.name} — ${UI.reward.theRoom}`}
             />
           ) : (
             <figure className="media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={d.image}
-                alt={`${reward.name} — the room`}
+                alt={`${reward.name} — ${UI.reward.theRoom}`}
                 loading="lazy"
               />
             </figure>
@@ -191,7 +190,7 @@ export default async function RewardDetailPage({
               </Reveal>
             )}
             <Reveal as="h2" className="article-h2">
-              The seven doorways of female knighthood
+              {UI.reward.doorways}
             </Reveal>
             <ol className="doorways">
               {d.doorways.map((dw, i) => (
@@ -211,8 +210,8 @@ export default async function RewardDetailPage({
         {d.doorways && (
           <KnightCatalogue
             limit={8}
-            title="The knight catalogue"
-            lead="Every teaching, you choose your knight. These are a few of them."
+            title={UI.reward.catalogueTitle}
+            lead={UI.reward.catalogueLead}
           />
         )}
 
@@ -254,7 +253,7 @@ export default async function RewardDetailPage({
 
         {/* ---------- How it works ---------- */}
         <Reveal as="h2" className="article-h2">
-          How it works
+          {UI.reward.howItWorks}
         </Reveal>
         <Reveal as="ol" className="howitworks">
           {d.howItWorks.map((s, i) => (
@@ -291,7 +290,7 @@ export default async function RewardDetailPage({
         {d.proof && (
           <>
             <Reveal as="h2" className="article-h2">
-              Proof
+              {UI.reward.proof}
             </Reveal>
             <Reveal as="blockquote" className="article-quote">
               <span>&ldquo;{d.proof.quote}&rdquo;</span>
@@ -314,7 +313,7 @@ export default async function RewardDetailPage({
       {/* ---------- The other rooms ---------- */}
       <section className="container other-rooms">
         <Reveal as="h2" className="section-title">
-          The other rooms
+          {UI.reward.otherRooms}
         </Reveal>
         <div className="tier-grid">
           {others.map((r, i) => (
@@ -331,7 +330,7 @@ export default async function RewardDetailPage({
               <h3>{r.name}</h3>
               <p>{r.tagline}</p>
               <Link href={`/rewards/${r.slug}`} className="tier-link">
-                Learn more →
+                {UI.reward.learnMore}
               </Link>
             </Reveal>
           ))}

@@ -7,11 +7,11 @@ import { KNIGHTS } from "../content";
  */
 export default function KnightCatalogue({
   limit,
-  title = "Choose your knight",
+  title,
   lead,
 }: {
   limit?: number;
-  title?: string;
+  title: string;
   lead?: string;
 }) {
   const knights = limit ? KNIGHTS.slice(0, limit) : KNIGHTS;

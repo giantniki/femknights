@@ -1,10 +1,16 @@
-import Link from "next/link";
-import Target from "../components/Target";
-import { DONATE_INTRO, REWARDS } from "../content";
+import Link from "@/app/components/LangLink";
+import Target from "@/app/components/Target";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
-export const metadata = { title: "Donate — The Female Knight" };
+type Props = { params: Promise<{ lang: string }> };
 
-export default function DonatePage() {
+export async function generateMetadata({ params }: Props) {
+  return pageMeta(params, "/donate", (c) => c.UI.meta.donate);
+}
+
+export default async function DonatePage({ params }: Props) {
+  const { c } = await pageCopy(params);
+  const { DONATE_INTRO, REWARDS, UI } = c;
   return (
     <section className="step">
       <p className="step-kicker">{DONATE_INTRO.kicker}</p>
@@ -38,7 +44,7 @@ export default function DonatePage() {
       </div>
 
       <Link href="/rewards" className="step-back">
-        ← Compare the rooms in detail
+        {UI.donate.compare}
       </Link>
     </section>
   );

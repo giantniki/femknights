@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { CAMPAIGN, LOGO } from "../content";
+import Link from "./LangLink";
+import LangSwitch from "./LangSwitch";
+import { useCopy, usePagePath } from "./LangContext";
 
 export default function SiteHeader() {
-  const pathname = usePathname();
-  const inDonate = pathname?.startsWith("/donate");
+  const { CAMPAIGN, LOGO, UI } = useCopy();
+  const path = usePagePath();
+  const inDonate = path.startsWith("/donate");
 
   return (
     <header className="site-header">
@@ -16,10 +17,12 @@ export default function SiteHeader() {
           <img src={LOGO} alt={CAMPAIGN.studio} />
         </Link>
 
-        {inDonate && (
+        {inDonate ? (
           <Link className="header-exit" href="/">
-            Close ✕
+            {UI.header.close}
           </Link>
+        ) : (
+          <LangSwitch className="header-lang" />
         )}
       </div>
     </header>

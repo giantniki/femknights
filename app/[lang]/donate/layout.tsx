@@ -1,6 +1,14 @@
 import StepBar from "./StepBar";
+import { pageCopy } from "@/app/pageLang";
 
-export const metadata = { title: "Donate" };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { c } = await pageCopy(params);
+  return { title: c.UI.meta.donateFlow };
+}
 
 export default function DonateLayout({
   children,

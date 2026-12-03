@@ -1,19 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { CAMPAIGN, CONTACT, NAV_LINKS } from "../content";
+import Link from "./LangLink";
+import LangSwitch from "./LangSwitch";
+import { useCopy, usePagePath } from "./LangContext";
 
 export default function SiteFooter() {
-  const pathname = usePathname();
+  const { CAMPAIGN, CONTACT, NAV_LINKS, UI } = useCopy();
+  const pathname = usePagePath();
   // The donate flow is a focused checkout — no marketing footer there.
-  if (pathname?.startsWith("/donate")) return null;
+  if (pathname.startsWith("/donate")) return null;
 
   return (
     <footer id="contact" className="contact">
       <div className="container">
         <p className="eyebrow">
-          Opening {CAMPAIGN.opens} · {CAMPAIGN.venue}
+          {UI.footer.opening(CAMPAIGN.opens, CAMPAIGN.venue)}
         </p>
         <h2>{CAMPAIGN.title}</h2>
         <Link className="contact-mail" href="/donate">
@@ -25,15 +26,15 @@ export default function SiteFooter() {
 
         <ul className="footer-contact">
           <li>
-            <span>Email</span>
+            <span>{UI.footer.email}</span>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </li>
           <li>
-            <span>Tel</span>
+            <span>{UI.footer.phone}</span>
             <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
           </li>
           <li>
-            <span>Insta</span>
+            <span>{UI.footer.insta}</span>
             <a
               href={`https://www.instagram.com/${CONTACT.instagram}/`}
               target="_blank"
@@ -55,6 +56,7 @@ export default function SiteFooter() {
                 {l.label}
               </Link>
             ))}
+            <LangSwitch />
           </div>
         </div>
       </div>

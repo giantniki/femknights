@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import Target from "../../components/Target";
-import { CAMPAIGN, REWARDS } from "../../content";
+import Link from "@/app/components/LangLink";
+import Target from "@/app/components/Target";
+import { useCopy, useLangRouter } from "@/app/components/LangContext";
 import { useDonate } from "../DonateContext";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,7 +21,8 @@ export default function ThankYouStep() {
     message,
     set,
   } = useDonate();
-  const router = useRouter();
+  const { CAMPAIGN, REWARDS, UI } = useCopy();
+  const router = useLangRouter();
   const reward = REWARDS.find((r) => r.id === tierId) ?? null;
 
   // Landed here without picking a room — send them back to choose one.
@@ -38,8 +38,8 @@ export default function ThankYouStep() {
   const ready = name.trim().length > 0 && lastName.trim().length > 0 && emailOk;
 
   const gift = blankCheque
-    ? "Blank cheque"
-    : `€${amount}${frequency === "monthly" ? ` / month · ${CAMPAIGN.monthlyMonths} months` : ""}`;
+    ? UI.donate.blank
+    : `€${amount}${frequency === "monthly" ? UI.donate.perMonth(CAMPAIGN.monthlyMonths) : ""}`;
 
   return (
     <section className="step">
@@ -52,37 +52,34 @@ export default function ThankYouStep() {
         />
       </div>
 
-      <p className="step-kicker">Big thank you</p>
-      <h1 className="step-title">Thank you for stepping into the room.</h1>
-      <p className="step-lead">
-        You just helped build the armour. Before you pay, leave something behind
-        — a line, a name, a reason. It goes into the work, not beside it.
-      </p>
+      <p className="step-kicker">{UI.message.kicker}</p>
+      <h1 className="step-title">{UI.message.title}</h1>
+      <p className="step-lead">{UI.message.lead}</p>
 
       <div className="receipt">
         <div className="receipt-row">
-          <span>Your reward</span>
+          <span>{UI.donate.yourReward}</span>
           <strong>{reward.name}</strong>
         </div>
         <div className="receipt-row">
-          <span>Your donation</span>
+          <span>{UI.donate.yourDonation}</span>
           <strong>{gift}</strong>
         </div>
         <div className="receipt-row">
           <span />
           <Link href={`/rewards/${reward.slug}`} className="selected-change">
-            Change
+            {UI.message.change}
           </Link>
         </div>
       </div>
 
       <div className="field-grid single">
         <label className="field">
-          <span>Your message</span>
+          <span>{UI.message.message}</span>
           <textarea
             rows={4}
             value={message}
-            placeholder="Say something to Niki — or to the knight you are becoming."
+            placeholder={UI.message.messagePlaceholder}
             onChange={(e) => set({ message: e.target.value })}
           />
         </label>
@@ -90,17 +87,17 @@ export default function ThankYouStep() {
 
       <div className="field-grid">
         <label className="field">
-          <span>First name</span>
+          <span>{UI.message.firstName}</span>
           <input
             value={name}
             autoComplete="given-name"
-            placeholder="The name that goes inside the work"
+            placeholder={UI.message.firstNamePlaceholder}
             onChange={(e) => set({ name: e.target.value })}
           />
         </label>
 
         <label className="field">
-          <span>Last name</span>
+          <span>{UI.message.lastName}</span>
           <input
             value={lastName}
             autoComplete="family-name"
@@ -111,13 +108,13 @@ export default function ThankYouStep() {
 
       <div className="field-grid single">
         <label className="field">
-          <span>Email</span>
+          <span>{UI.message.email}</span>
           <input
             type="email"
             value={email}
             autoComplete="email"
             inputMode="email"
-            placeholder="For your receipt and your invitation"
+            placeholder={UI.message.emailPlaceholder}
             onChange={(e) => set({ email: e.target.value })}
           />
         </label>
@@ -129,10 +126,10 @@ export default function ThankYouStep() {
           disabled={!ready}
           onClick={() => router.push("/donate/pay")}
         >
-          Continue to payment
+          {UI.message.next}
         </button>
         <Link href={`/rewards/${reward.slug}`} className="step-back">
-          ← Back to {reward.name}
+          {UI.message.back(reward.name)}
         </Link>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useCopy } from "./LangContext";
 
 /**
  * The "+ read the full story" disclosure from the briefing.
@@ -14,6 +15,7 @@ export default function Expandable({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const { UI } = useCopy();
   const id = useId();
 
   return (
@@ -27,7 +29,7 @@ export default function Expandable({
       >
         <span className="expandable-sign" aria-hidden="true" />
         <span className="expandable-label">
-          {open ? "Close" : label}
+          {open ? UI.expandableClose : label}
         </span>
       </button>
 

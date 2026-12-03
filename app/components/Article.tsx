@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/LangLink";
 import Reveal from "./Reveal";
 import Target from "./Target";
 import Expandable from "./Expandable";

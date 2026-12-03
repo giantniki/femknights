@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { NAV_LINKS, CAMPAIGN } from "../content";
+import Link from "./LangLink";
+import LangSwitch from "./LangSwitch";
+import { useCopy, usePagePath } from "./LangContext";
 
 /**
  * The cross menu in the top right corner (briefing).
@@ -11,7 +11,8 @@ import { NAV_LINKS, CAMPAIGN } from "../content";
  */
 export default function CrossMenu() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const { NAV_LINKS, CAMPAIGN, UI } = useCopy();
+  const pathname = usePagePath();
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -36,14 +37,14 @@ export default function CrossMenu() {
   }, [open, close]);
 
   // The donate flow has its own close affordance in the header.
-  if (pathname?.startsWith("/donate")) return null;
+  if (pathname.startsWith("/donate")) return null;
 
   return (
     <div className="crossmenu" data-open={open}>
       <button
         type="button"
         className="cross-btn"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? UI.menu.close : UI.menu.open}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
@@ -54,7 +55,7 @@ export default function CrossMenu() {
       </button>
 
       <div className="cross-panel" hidden={!open}>
-        <nav className="cross-nav" aria-label="Main">
+        <nav className="cross-nav" aria-label={UI.menu.nav}>
           {NAV_LINKS.map((l, i) => (
             <Link
               key={l.href}
@@ -68,7 +69,8 @@ export default function CrossMenu() {
         </nav>
 
         <p className="cross-foot">
-          {CAMPAIGN.title} — opening {CAMPAIGN.opens} at {CAMPAIGN.venue}
+          {UI.menu.foot(CAMPAIGN.title, CAMPAIGN.opens, CAMPAIGN.venue)}
+          <LangSwitch className="cross-lang" />
         </p>
       </div>
     </div>

@@ -1,11 +1,17 @@
-import Link from "next/link";
-import Reveal from "../components/Reveal";
-import Article from "../components/Article";
-import { MONEY, BUDGET, CAMPAIGN } from "../content";
+import Link from "@/app/components/LangLink";
+import Reveal from "@/app/components/Reveal";
+import Article from "@/app/components/Article";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
-export const metadata = { title: "Where the money goes" };
+type Props = { params: Promise<{ lang: string }> };
 
-export default function MoneyPage() {
+export async function generateMetadata({ params }: Props) {
+  return pageMeta(params, "/where-the-money-goes", (c) => c.UI.meta.money);
+}
+
+export default async function MoneyPage({ params }: Props) {
+  const { c } = await pageCopy(params);
+  const { MONEY, BUDGET, CAMPAIGN, UI } = c;
   return (
     <main>
       <Article blocks={MONEY} />
@@ -25,14 +31,14 @@ export default function MoneyPage() {
         ))}
 
         <Reveal className="budget-total">
-          <span>Goal</span>
+          <span>{UI.money.goal}</span>
           <strong>€{CAMPAIGN.goalEuros.toLocaleString("nl-NL")}</strong>
         </Reveal>
       </section>
 
       <div className="container article-cta">
         <Link href="/donate" className="btn btn-primary btn-lg">
-          Put a euro in the room
+          {UI.money.cta}
         </Link>
       </div>
     </main>

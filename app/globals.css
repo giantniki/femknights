@@ -632,6 +632,26 @@ a {
   color: var(--fg);
 }
 
+/* ---------- Language switch: NL on English pages, EN on Dutch ones ---------- */
+.lang-switch {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.header-lang {
+  /* Clears the fixed cross button in the top right corner. */
+  margin-right: 84px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.header-lang:hover,
+.cross-lang:hover {
+  color: var(--accent);
+}
+.cross-lang {
+  margin-left: 18px;
+  color: var(--fg);
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

@@ -8,6 +8,8 @@ import {
   useState,
 } from "react";
 
+import type { Lang } from "@/app/i18n";
+
 export type Frequency = "once" | "monthly";
 
 export type DonateState = {
@@ -22,6 +24,9 @@ export type DonateState = {
   email: string;
   /** The dedication the donor writes before starting the payment. */
   message: string;
+  /** The language the room was chosen in; Donorbox always returns to the
+   *  English thank-you page, which hands Dutch donors on to theirs. */
+  lang: Lang;
 };
 
 type DonateCtx = DonateState & {
@@ -40,6 +45,7 @@ const DEFAULT: DonateState = {
   lastName: "",
   email: "",
   message: "",
+  lang: "en",
 };
 
 const Ctx = createContext<DonateCtx | null>(null);

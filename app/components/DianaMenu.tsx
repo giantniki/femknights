@@ -1,16 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import { DIANA_RINGS } from "../content";
+import { useCopy, useLangRouter, usePagePath } from "./LangContext";
 
 /**
  * The diana IS the donation button.
  * Rings run inner → outer: blanc · 750 · 250 · 50 · rewards.
  * The centre is an X: it opens the target when closed, closes it when open.
  */
-const ITEMS = DIANA_RINGS;
-
 // Geometry in viewBox 0..100, centre (50,50).
 const RW = 7.2; // band thickness / central disc radius
 const GROW = RW * 0.7; // how much ONLY the hovered band fattens
@@ -37,8 +34,9 @@ function bandGeom(i: number, hovered: number | null) {
 export default function DianaMenu() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
-  const router = useRouter();
-  const pathname = usePathname();
+  const { DIANA_RINGS: ITEMS, UI } = useCopy();
+  const router = useLangRouter();
+  const pathname = usePagePath();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -82,27 +80,27 @@ export default function DianaMenu() {
   };
 
   // Don't overlay the donate button on the donate flow itself.
-  if (pathname?.startsWith("/donate")) return null;
+  if (pathname.startsWith("/donate")) return null;
 
   return (
     <div className="diana" data-open={open}>
       {/* Scrim: click outside to close */}
       <button
         className="diana-scrim"
-        aria-label="Close the donation menu"
+        aria-label={UI.diana.close}
         tabIndex={open ? 0 : -1}
         onClick={close}
       />
 
       {/* The word DONATE, underneath the button, in strong pink */}
       <span className="diana-hint" aria-hidden="true">
-        donate
+        {UI.diana.hint}
       </span>
 
       <svg
         className="diana-panel"
         viewBox="0 0 100 100"
-        aria-label="Donation menu"
+        aria-label={UI.diana.menu}
       >
         {/* Amount rings */}
         {ITEMS.map((it, i) => {
@@ -116,11 +114,11 @@ export default function DianaMenu() {
               role="link"
               tabIndex={open ? 0 : -1}
               aria-label={
-                it.label === "rewards"
-                  ? "All rewards"
-                  : it.label === "blanc"
-                    ? "Blanc — name your own amount"
-                    : `Donate ${it.label} or more`
+                i === ITEMS.length - 1
+                  ? UI.diana.all
+                  : i === 0
+                    ? UI.diana.blank
+                    : UI.diana.amount(it.label)
               }
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
@@ -163,7 +161,7 @@ export default function DianaMenu() {
           className="diana-centre"
           role="button"
           tabIndex={0}
-          aria-label={open ? "Close the donation menu" : "Open the donation menu"}
+          aria-label={open ? UI.diana.close : UI.diana.open}
           aria-expanded={open}
           onClick={onCentreActivate}
           onKeyDown={(e) => {

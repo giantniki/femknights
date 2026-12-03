@@ -1,36 +1,45 @@
-import Link from "next/link";
-import Reveal from "./components/Reveal";
-import Target from "./components/Target";
-import Article from "./components/Article";
-import HeroVideo from "./components/HeroVideo";
-import {
-  CAMPAIGN,
-  REWARDS,
-  VIDEO,
-  HOME_TOPLINE,
-  HOME_SHOUT,
-  HOME_INTRO_1,
-  HOME_ACTIONS,
-  HOME_SCALE_LINE,
-  HOME_INTRO_2,
-  HOME_STORY,
-  HOME_EXHIBITION,
-  HOME_TRUST,
-  HOME_DONATE,
-  MARQUEE_ITEMS,
-  HOME_SEAT,
-  HOME_LANDSCAPE,
-  HOME_OBJECTIONS_TITLE,
-  HOME_OBJECTIONS,
-  HOME_KOIK,
-  HOME_CLOSE,
-} from "./content";
+import Link from "@/app/components/LangLink";
+import Reveal from "@/app/components/Reveal";
+import Target from "@/app/components/Target";
+import Article from "@/app/components/Article";
+import HeroVideo from "@/app/components/HeroVideo";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
 function euros(n: number) {
   return "€" + n.toLocaleString("nl-NL");
 }
 
-export default function Home() {
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  return pageMeta(params, "/");
+}
+
+export default async function Home({ params }: Props) {
+  const { c } = await pageCopy(params);
+  const {
+    CAMPAIGN,
+    REWARDS,
+    VIDEO,
+    HOME_TOPLINE,
+    HOME_SHOUT,
+    HOME_INTRO_1,
+    HOME_ACTIONS,
+    HOME_SCALE_LINE,
+    HOME_INTRO_2,
+    HOME_STORY,
+    HOME_EXHIBITION,
+    HOME_TRUST,
+    HOME_DONATE,
+    MARQUEE_ITEMS,
+    HOME_SEAT,
+    HOME_LANDSCAPE,
+    HOME_OBJECTIONS_TITLE,
+    HOME_OBJECTIONS,
+    HOME_KOIK,
+    HOME_CLOSE,
+    UI,
+  } = c;
   const pct = Math.min(
     100,
     Math.round((CAMPAIGN.raisedEuros / CAMPAIGN.goalEuros) * 100)
@@ -53,7 +62,7 @@ export default function Home() {
             <HeroVideo
               src={VIDEO.hero.src}
               poster={VIDEO.hero.poster}
-              alt="The dressing room of a female knight — the crowdfunding film"
+              alt={UI.home.heroAlt}
               withSound
             />
           </Reveal>
@@ -83,14 +92,14 @@ export default function Home() {
             </div>
             <div className="progress-stats">
               <span>
-                <strong>{euros(CAMPAIGN.raisedEuros)}</strong> raised of{" "}
+                <strong>{euros(CAMPAIGN.raisedEuros)}</strong> {UI.home.raisedOf}{" "}
                 {euros(CAMPAIGN.goalEuros)}
               </span>
               <span>
-                <strong>{CAMPAIGN.backers}</strong> fellow knights
+                <strong>{CAMPAIGN.backers}</strong> {UI.home.knights}
               </span>
               <span>
-                <strong>{pct}%</strong> funded
+                <strong>{pct}%</strong> {UI.home.funded}
               </span>
             </div>
           </Reveal>
@@ -173,7 +182,7 @@ export default function Home() {
               <h3>{r.name}</h3>
               <p>{r.tagline}</p>
               <Link href={`/rewards/${r.slug}`} className="tier-link">
-                Learn more →
+                {UI.home.learnMore}
               </Link>
             </Reveal>
           ))}

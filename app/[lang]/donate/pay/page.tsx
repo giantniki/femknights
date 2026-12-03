@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/app/components/LangLink";
 import Script from "next/script";
-import { CAMPAIGN, DONORBOX, REWARDS } from "../../content";
+import { useCopy, useLangRouter } from "@/app/components/LangContext";
 import { useDonate } from "../DonateContext";
 
 export default function PayStep() {
@@ -18,7 +17,8 @@ export default function PayStep() {
     lastName,
     email,
   } = useDonate();
-  const router = useRouter();
+  const { CAMPAIGN, DONORBOX, REWARDS, UI } = useCopy();
+  const router = useLangRouter();
   const reward = REWARDS.find((r) => r.id === tierId) ?? null;
   const [starting, setStarting] = useState(false);
 
@@ -51,8 +51,8 @@ export default function PayStep() {
   if (!reward) return null;
 
   const gift = blankCheque
-    ? "Blank cheque"
-    : `€${amount}${frequency === "monthly" ? ` / month · ${CAMPAIGN.monthlyMonths} months` : ""}`;
+    ? UI.donate.blank
+    : `€${amount}${frequency === "monthly" ? UI.donate.perMonth(CAMPAIGN.monthlyMonths) : ""}`;
 
   // Not connected yet: simulate the hand-off.
   const simulate = () => {
@@ -62,20 +62,17 @@ export default function PayStep() {
 
   return (
     <section className="step">
-      <p className="step-kicker">Payment</p>
-      <h1 className="step-title">Seal it.</h1>
-      <p className="step-lead">
-        Your donation and your details are already filled in. All that is left
-        is the payment.
-      </p>
+      <p className="step-kicker">{UI.pay.kicker}</p>
+      <h1 className="step-title">{UI.pay.title}</h1>
+      <p className="step-lead">{UI.pay.lead}</p>
 
       <div className="receipt">
         <div className="receipt-row">
-          <span>Your reward</span>
+          <span>{UI.donate.yourReward}</span>
           <strong>{reward.name}</strong>
         </div>
         <div className="receipt-row">
-          <span>Your donation</span>
+          <span>{UI.donate.yourDonation}</span>
           <strong>{gift}</strong>
         </div>
       </div>
@@ -86,7 +83,7 @@ export default function PayStep() {
           <div className="donorbox-wrap">
             <iframe
               name="donorbox"
-              title="Donation form"
+              title={UI.pay.form}
               src={src}
               allow="payment"
               seamless
@@ -96,18 +93,14 @@ export default function PayStep() {
             />
           </div>
           <p className="donorbox-after">
-            Finished on the form?{" "}
-            <Link href="/donate/complete">Continue to your thank-you →</Link>
+            {UI.pay.finished}{" "}
+            <Link href="/donate/complete">{UI.pay.toThanks}</Link>
           </p>
         </>
       ) : (
         hydrated && (
           <>
-            <p className="demo-note">
-              Prototype — the payment is simulated here. Add the Donorbox
-              campaign slug in content.tsx and the real form appears in its
-              place.
-            </p>
+            <p className="demo-note">{UI.pay.demo}</p>
             <div className="step-actions">
               <button
                 className="btn btn-primary btn-lg"
@@ -116,10 +109,10 @@ export default function PayStep() {
               >
                 {starting ? (
                   <span className="pay-spinner" aria-live="polite">
-                    <span className="spinner" /> Paying…
+                    <span className="spinner" /> {UI.pay.paying}
                   </span>
                 ) : (
-                  <>Pay now</>
+                  <>{UI.pay.payNow}</>
                 )}
               </button>
             </div>
@@ -130,7 +123,7 @@ export default function PayStep() {
       {!starting && (
         <div className="step-actions">
           <Link href="/donate/thank-you" className="step-back">
-            ← Back to your message
+            {UI.pay.back}
           </Link>
         </div>
       )}

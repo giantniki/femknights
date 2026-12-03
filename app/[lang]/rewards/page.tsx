@@ -1,11 +1,17 @@
-import Link from "next/link";
-import Reveal from "../components/Reveal";
-import Target from "../components/Target";
-import { REWARDS, REWARDS_INTRO } from "../content";
+import Link from "@/app/components/LangLink";
+import Reveal from "@/app/components/Reveal";
+import Target from "@/app/components/Target";
+import { pageCopy, pageMeta } from "@/app/pageLang";
 
-export const metadata = { title: "Rewards — The Female Knight" };
+type Props = { params: Promise<{ lang: string }> };
 
-export default function RewardsPage() {
+export async function generateMetadata({ params }: Props) {
+  return pageMeta(params, "/rewards", (c) => c.UI.meta.rewards);
+}
+
+export default async function RewardsPage({ params }: Props) {
+  const { c } = await pageCopy(params);
+  const { REWARDS, REWARDS_INTRO } = c;
   return (
     <main className="container rewards-page">
       <Reveal as="p" className="article-kicker">
