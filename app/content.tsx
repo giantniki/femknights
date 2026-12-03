@@ -235,7 +235,6 @@ const FROM_CLASSROOM: IncludedGroup = {
   items: [
     "8 Knight Teachings: live in the Netherlands, live in Mexico City and online",
     "Founding Member status in the Knight Academy",
-    "Access to the classroom Telegram",
     "Permission to bring someone",
   ],
 };
@@ -361,11 +360,10 @@ export const REWARDS: Reward[] = [
           {
             group: "The Class Room",
             items: [
-              "8 extraordinary teachings, starting September",
+              "8 extraordinary teachings",
               "1 live session in the Netherlands, 1 live session in Mexico City, 6 online",
               "Every teaching, you choose your knight — I have an amazing knight catalogue",
               "Founding Member status in the Knight Academy",
-              "Access to the classroom Telegram",
               "Permission to bring someone who'd appreciate a classroom built around female knighthood",
             ],
           },
