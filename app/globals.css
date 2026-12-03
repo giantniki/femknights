@@ -2974,10 +2974,10 @@ textarea:focus-visible,
   border-color: var(--bg);
 }
 
-.step-signature {
+.step .step-signature {
   font-size: 20px;
   font-weight: 700;
-  margin: -8px 0 32px;
+  margin: 0 0 56px; /* white space before the first room card */
 }
 
 /* The payment, from the amount on a room's page to the thank-you, is black
