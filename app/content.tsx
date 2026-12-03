@@ -1332,8 +1332,8 @@ export const EXHIBITION: Block[] = [
       <>
         <strong>02. The Mirror</strong>
         <br />
-        Reflection, light and moving image. VJ work with visual artist and
-        architect Erik López. The familiar becomes less certain.
+        Reflection, light and moving image. VJ work and mirror installation.
+        The familiar becomes less certain.
       </>,
       <>
         <strong>03. Apotheosis</strong>
@@ -1343,8 +1343,7 @@ export const EXHIBITION: Block[] = [
       <>
         <strong>04. The Wall of Words</strong>
         <br />
-        Posters, floor text, word art. With graphic designer Olivier van
-        Zummeren and poet Loes van Rooij. Sometimes words don&rsquo;t explain a
+        Posters, floor text, word art. With poet Loes van Rooij. Sometimes words don&rsquo;t explain a
         feeling. They unlock it.
       </>,
       <>
