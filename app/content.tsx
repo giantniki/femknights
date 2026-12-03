@@ -15,8 +15,8 @@ export const CAMPAIGN = {
   venue: "KOIK Contemporary, Mexico City",
   opens: "6 March 2027",
   goalEuros: 25000, // Briefing: "I'm raising €25.000 to build it right."
-  raisedEuros: 6400, // placeholder progress — wire to real data later
-  backers: 58, // placeholder
+  raisedEuros: 15777, // update by hand; "% funded" is calculated from this
+  backers: 7,
   callToAction: "Become a fellow knight",
   monthlyMonths: 5, // Briefing: "MONTHLY (5 months)"
 };
