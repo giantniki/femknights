@@ -1784,14 +1784,6 @@ body[data-menu="open"] .diana {
   color: var(--accent);
 }
 
-.cross-nav-index {
-  font-size: clamp(11px, 1.2vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  flex: none;
-}
-
 .cross-foot {
   max-width: var(--maxw);
   width: 100%;

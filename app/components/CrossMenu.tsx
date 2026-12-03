@@ -62,9 +62,6 @@ export default function CrossMenu() {
               className={pathname === l.href ? "is-active" : undefined}
               style={{ transitionDelay: `${0.06 + i * 0.04}s` }}
             >
-              <span className="cross-nav-index">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {l.label}
             </Link>
           ))}
