@@ -116,6 +116,8 @@ export type Reward = {
   name: string;
   price: string;
   min: number;
+  /** Suggested amounts on the room's page; without it: min, ×2 and ×5. */
+  presets?: number[];
   /** The Open Field accepts an empty amount — it is the blank cheque. */
   allowBlank?: boolean;
   tagline: string;
@@ -492,6 +494,7 @@ export const REWARDS: Reward[] = [
     name: "The Round Table",
     price: "€750,- or more",
     min: 750,
+    presets: [750, 950, 1250],
     tagline: "A table set for giants.",
     body: "A seat at the round table. Two Knight Nights, two countries, two kinds of power — where the most powerful truths of female knighthood get shared out loud.",
     perks: [

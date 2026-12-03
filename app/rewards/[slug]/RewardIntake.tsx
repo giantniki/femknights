@@ -36,7 +36,7 @@ export default function RewardIntake({
   // The Open Field shows no suggested amounts: the number is the dare.
   const presets = reward.allowBlank
     ? []
-    : [reward.min, reward.min * 2, reward.min * 5];
+    : reward.presets ?? [reward.min, reward.min * 2, reward.min * 5];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
