@@ -931,7 +931,7 @@ export const HOME_TRUST = {
   quote: "Why trust the hands building this?",
   body: [
     "I’ve done this before. Just never in my own name.",
-    "For ten years, I co-led Human Rights Tattoo: the Universal Declaration of Human Rights, tattooed letter by letter onto 6,773 people worldwide. I held its artistic direction from Tilburg to museums in China, Mexico and France. It won the Red Dot Grand Prix.",
+    "For ten years, I co-led Human Rights Tattoo: the Universal Declaration of Human Rights, tattooed letter by letter onto 6,773 people worldwide. I brought the international project all over the world, from Tilburg to Hongkong, from New York to Russia. It won the Red Dot Grand Prix.",
     "For nearly a decade, I was artistic lead of Toffey, building worlds for Kunstbende, the Textielmuseum, Zuidelijk Toneel and Roadburn. I gave Doloris its name, and Toffey built the brand around it. It grew into an international art maze.",
     "I know how to find an idea’s hidden wiring, gather the right makers and build something people walk into and feel.",
     "A solo exhibition doesn’t mean a solitary act. I set the vision. Eight makers bring their own language. Together, we build the room.",

@@ -718,7 +718,7 @@ export const HOME_TRUST = {
   ...en.HOME_TRUST,
   body: [
     "Ik heb dit eerder gedaan. Alleen nooit onder mijn eigen naam.",
-    "Tien jaar lang leidde ik samen Human Rights Tattoo: de Universele Verklaring van de Rechten van de Mens, letter voor letter getatoeëerd op 6.773 mensen wereldwijd. Ik had de artistieke leiding, van Tilburg tot musea in China, Mexico en Frankrijk. Het won de Red Dot Grand Prix.",
+    "Tien jaar lang leidde ik samen met Sander van Bussel Human Rights Tattoo: de Universele Verklaring van de Rechten van de Mens, letter voor letter getatoeëerd op 6.773 mensen wereldwijd. Ik bracht het internationale kunstproject van Tilburg naar Hongkong, en van New York naar Rusland. Het won de Red Dot Grand Prix.",
     "Bijna tien jaar was ik artistiek leider van Toffey en bouwde ik werelden voor Kunstbende, het Textielmuseum, Zuidelijk Toneel en Roadburn. Ik gaf Doloris haar naam, en Toffey bouwde het merk eromheen. Het groeide uit tot een internationaal kunstdoolhof.",
     "Ik weet hoe je de verborgen bedrading van een idee vindt, de juiste makers samenbrengt en iets bouwt waar mensen in lopen en wat ze voelen.",
     "Een solotentoonstelling is geen solo-actie. Ik zet de visie neer. Acht makers brengen hun eigen taal mee. Samen bouwen we de kamer.",
